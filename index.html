@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pelatihan & Pengobatan Metode Barqun</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --primary: #00a859;
+      --secondary: #ffcd00;
+      --dark: #222;
+      --light: #fafafa;
+      --accent: #e8f5e9;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      padding-top: 70px;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 1000;
+      padding: 15px 0;
+    }
+    .nav-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-menu li a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #555;
+      padding: 8px 14px;
+      border-radius: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-menu li a:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .nav-menu li a.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 168, 89, 0.3);
+    }
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 5px;
+    }
+    @media (max-width: 480px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 15px 20px;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        gap: 5px;
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* CONTAINER & CARD */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+      overflow: hidden;
+      text-align: center;
+    }
+    .header {
+      padding: 30px 20px 20px;
+    }
+    .avatar {
+      width: 130px; /* Dari 110px */
+      height: 130px; /* Dari 110px */
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      border: 4px solid var(--secondary);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      margin: 8px 4px;
+      padding: 12px 0;
+      width: 90%;
+      max-width: 240px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: .25s;
+    }
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+    }
+    .btn-tel {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+    .btn:hover {
+      opacity: .9;
+      transform: translateY(-2px);
+    }
+    .section {
+      padding: 25px 20px;
+      border-top: 1px solid #eee;
+    }
+    .section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+    /* YouTube Video */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    /* GALLERY - GAMBAR DIUBAH LEBIH BESAR */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Dari 140px jadi 200px */
+      gap: 15px; /* Dari 10px jadi 15px */
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%; /* Full width grid item */
+      border-radius: 10px; /* Dari 8px jadi 10px */
+      cursor: pointer;
+      transition: .3s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: .8rem;
+      color: #777;
+    }
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, .8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 8px;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+
+    /* MODERN LIST */
+    .modern-list {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      list-style: none;
+    }
+    .modern-list li {
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(0, 168, 89, 0.2);
+      display: flex;
+      align-items: flex-start;
+    }
+    .modern-list li:last-child {
+      border-bottom: none;
+    }
+    .modern-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: bold;
+      margin-right: 12px;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .modern-list.white {
+      background: #fff;
+      border: 2px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">Barqun Irwan</div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#pengobatan">Pengobatan</a></li>
+        <li><a href="#manfaat">Manfaat</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#pelatihan">Pelatihan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <!-- HOME / HEADER -->
+      <div class="header" id="home">
+        <img src="https://smartbio.link/uploads/avatars/d476ef7e2902251eea82a6191e0f98bc.jpg" alt="Foto Abdullah" class="avatar">
+        <h1>Irwan</h1>
+        <p class="subtitle">Terapis Barqun • Irwan, Kuningan</p>
+        <a class="btn btn-wa" href="https://wa.me/6285363795369?text=Halo%20Kak%20Irwan,%20saya%20tertarik%20dengan%20metode%20Barqun">Chat WhatsApp</a>
+        <a class="btn btn-tel" href="tel:+6285363795369">Telepon Langsung</a>
+      </div>
+
+      <!-- PENGOBATAN -->
+      <div class="section" id="pengobatan">
+        <h2>Pengobatan Alternatif Metode Barqun</h2>
+        <p>Menerima <strong>Pelatihan</strong> maupun <strong>Pengobatan</strong> Metode Barqun (Berkah Qur’an). Bermanfaat untuk mengatasi masalah lahir maupun bathin.</p>
+        
+        <!-- VIDEO YOUTUBE -->
+        <p><strong>⬇️ T E S T I M O N I ⬇️</strong></p>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/zj3IM1Y9ouk" 
+                  title="Video Testimoni Barqun" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                  allowfullscreen>
+          </iframe>
+        </div>
+        
+        <div class="gallery">
+          <img src="https://smartbio.link/uploads/galleries/2214206/f5658048a7b316a8792263fbc06e8e83.png" alt="Testimoni 1" onclick="openLight(this.src)">
+      </div>
+
+      <!-- MANFAAT -->
+      <div class="section" id="manfaat">
+        <h2>Manfaat Therapy Barqun</h2>
+        <ul class="modern-list">
+          <li>Membantu percepatan penyembuhan berbagai macam penyakit</li>
+          <li>Menguatkan Antibody</li>
+          <li>Meningkatkan Metabolisme tubuh</li>
+          <li>Melancarkan Sistem Peredaran Darah</li>
+          <li>Menangkal Penyakit Kronis</li>
+          <li>Mengaktifkan Sel-Sel untuk Penyegaran Oksigen</li>
+          <li>Meregenerasi Sel untuk Tetap Sehat</li>
+          <li>Merangsang Syaraf untuk Memproduksi Hormon Penyembuh Alami</li>
+          <li>Membuka Pori-Pori Kulit sekaligus Mengeluarkan Gas Beracun yang berada didalam Darah dan Racun di Bawah Kulit Tubuh</li>
+        </ul>
+      </div>
+
+      <!-- ALAMAT -->
+      <div class="section" id="alamat">
+        <h2>Alamat Therapy Barqun</h2>
+        <p>🛡️ <strong>ALAMAT TERAPY BARQUN:</strong></p>
+        <p>Gang Makam, Kp Benda RT.003 RW.009, Kel Lebak Wangi Kec Sepatan Kota Tangerang, Propinsi Banten</p>
+    </div>
+    
+    <!-- PRODUK ENZYME -->
+    <div class="section" id="produk">
+        <h2>Produk Enzyme BarQunFit</h2>
+        <div class="gallery">
+          <img src="https://smartbio.link/uploads/galleries/2214206/e7f852e7759f9859e2c9014d1feb0644.png" alt="Lokasi" onclick="openLight(this.src)">
+        </div>
+        <BR></BR>
+        <p>🛡️ <strong>ENZYME-BarQunFit</strong></p>
+        <p><em>Adalah ramuan herbal alami modern berfungsi sebagai katalisator yang mempercepat reaksi Biologis dan mengawal sistem penting metabolisme tubuh, dan mampu meningkatkan kekebalan tubuh.</em></p>
+        
+        <h3 style="color: var(--primary); margin: 15px 0 10px; font-size: 1.1rem;">Komposisi:</h3>
+        <ul class="modern-list white">
+          <li>Ekstrak herbal</li>
+          <li>Kayu manis</li>
+          <li>Lemon</li>
+          <li>Ekstrak buah</li>
+          <li>Daun Dewa</li>
+          <li>Mengkudu</li>
+          <li>Madu</li>
+        </ul>
+
+        <p style="margin-top: 20px;"><strong>Kenapa harus menggunakan enzyme BarQunFit. (ENZYME OXOGEN) fakta...!!!!</strong></p>
+        <p>✅ <strong>JIKA ENZYME PANGKAL HABIS, MAKA HABISLAH KEHIDUPAN KITA</strong></p>
+        <p>✅ <strong>DAN TERNYATA KANKER YANG PALING GANASPUN AKAN LENYAP ATAU SEMBUH HANYA DENGAN TERAPI ENZYME</strong></p>
+        <p><em>(Berdasarkan teori sel tropoblas, Dr. Jonh Beard 1958)</em></p>
+        
+        <h3 style="color: var(--primary); margin: 15px 0 10px; font-size: 1.1rem;">Aturan pakai:</h3>
+        <ul class="modern-list white">
+          <li>5 - 9 tetes di bawah lidah</li>
+          <li>2 - 5 kali sehari</li>
+        </ul>
+        <p class="price"><a href="https://wa.me/6285363795369?text=Halo%20Kak%20Irwan,%20saya%20tertarik%20dengan%20Enzyme%20Barqun">Hanya Rp 900.000,-</a></p>
+        
+        <div class="gallery">
+          <img src="https://smartbio.link/uploads/galleries/2214206/8f3993e5f3c36a13669af35edb46a911.png" alt="Produk Enzyme" onclick="openLight(this.src)">
+        </div>
+      </div>
+
+      <!-- PAKET ALAT -->
+      <div class="section">
+        <h2>Paket Alat + Herbal</h2>
+        <p>PRIORITASKAN KESEHATAN KELUARGA ANDA DENGAN SOLUSI EKONOMIS.</p>
+        <p>Pilih solusi kesehatan yang tepat!</p>
+        <p>❌Perawatan medis dengan biaya tinggi, atau</p>
+        <ul class="modern-list white">
+          <li>Alat kesehatan Barqun + herbal, <strong>solusi ekonomis & efektif!</strong></li>
+        </ul>
+        <p class="price"><a href="https://wa.me/6285363795369?text=Halo%20Kak%20Irwan,%20saya%20tertarik%20dengan%20Paket%20Alat+%20Herbal">Hanya Rp 2.500.000,-</a></p>
+      </div>
+
+      <!-- PELATIHAN -->
+      <div class="section" id="pelatihan">
+        <h2>Pelatihan Terapis Barqun</h2>
+        <p>INGIN MENJADI TERAPIS BARQUN PROFESIONAL?!</p>
+        <p><strong>Beberapa Manfaat Menjadi Terapis Barqun dari berbagai sudut pandangnya:</strong></p>
+        <ul class="modern-list">
+          <li>Menjadi Manusia yang Bermanfaat Bagi Manusia Lainnya. <em>Khoirunnaas Anfa'Uhum Linnaas.</em></li>
+          <li>Bisa Jadi Terapis diri sendiri dan keluarga</li>
+          <li>Ingin Berusaha di bidang Pengobatan Alternatif</li>
+          <li>Ingin memperkenalkan Manfaat memiliki Skill di Pengobatan Alternatif Metode Barqun</li>
+          <li>Ikhtiar menghilangkan pengaruh negatif dari dalam maupun luar tubuh (masalah bathin)</li>
+          <li>Ingin menambah Income agar bisa Lunas Hutang, memiliki Aset (Tanah, Kendaraan, Rumah, Modal dan Usaha) serta bisa bersedekah dan Pergi Ibadah Umroh juga Haji</li>
+        </ul>
+        <p style="margin-top: 20px;"><strong>CARA KERJA BARQUN :</strong></p>
+        <p>Membuang toxin, gas toxin, darah tersumbat/kental, menghidupkan syaraf yg mati, memberi oksigen ke titik meredian.</p>
+        <a class="btn btn-wa" href="https://wa.me/6285363795369?text=Saya%20mau%20daftar%20pelatihan%20terapis%20Barqun">Daftar Pelatihan</a>
+      </div>
+
+      <!-- WEBSITE -->
+      <div class="section">
+        <h2>Butuh Website Landing Page?</h2>
+        <p><strong>Mau Web LandingPage BARQUN seperti ini? Hanya 150Rb</strong></p>
+        <a class="btn btn-wa" href="https://wa.me/6285934393336?text=Saya%20mau%20LandingfPage%20terapis%20Barqun">Buat Web BARQUN</a>
+        <p><strong>Mau Web LandingPage Custom? Silahkan Kunjungi Contohnya</strong></p>
+        <p>KLIK.. 👇👇👇</p>
+        <a class="btn btn-wa" href="https://portofolio-lesmana.netlify.app/">Landing-page Custom</a>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="section" id="kontak">
+        <h2>Kontak & Info</h2>
+        <p><strong>Sebelum Melanjutkan, Perkenalkan Saya Irwan Sukindar</strong></p>
+        <p><strong>WA : 6285363795369</strong></p>
+        <p>Saya adalah Terapis Barqun, Kabupaten Kuningan - Provinsi Jawa Barat, In Syaa Alloh akan membantu Terapi Kesehatan dan Membimbing anda sukses di bisnis Kesehatan ini.</p>
+        <div class="gallery">
+          <img src="gambar/WhatsApp Image 2025-11-16 at 16.03.04_1ea0bf9c.jpg" alt="Foto Terapis" onclick="openLight(this.src)">
+        </div>
+        <div class="gallery">
+          <img src="https://smartbio.link/uploads/galleries/2214206/14e7cb9ea26b95f0b8416fe8e28ceeb6.png" alt="Layanan 1">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLight()">
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <script>
+    // Lightbox
+    function openLight(src) {
+      const box = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      box.classList.add('active');
+    }
+    function closeLight() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('active');
+    }
+
+    // Active menu on scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.section');
+      const navLinks = document.querySelectorAll('.nav-menu li a');
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= (sectionTop - 100)) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').slice(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Visitor counter (dummy)
+    const v = localStorage.getItem('barqun_visitors') || 1234;
+    document.getElementById('visitor').textContent = Number(v) + 1;
+    localStorage.setItem('barqun_visitors', Number(v) + 1);
+
+    // Close mobile menu onresize
+    window.onresize = () => {
+      if(window.innerWidth > 480) {
+        document.getElementById('navMenu').classList.remove('active');
+      }
+    };
+  </script>
+</body>
+</html>
